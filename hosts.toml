@@ -1,0 +1,8 @@
+[[hosts]]
+hostname = "minsk"
+system = "x86_64-linux"
+is_server = true
+
+[[hosts]]
+hostname = "tashkent"
+system = "aarch64-darwin"
