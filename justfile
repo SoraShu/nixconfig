@@ -1,29 +1,66 @@
-PWD := `pwd`
-USER := `whoami`
-HOSTNAME := `hostname`
+set positional-arguments
 
-export NH_HOME_FLAKE := PWD
-export NH_DARWIN_FLAKE := PWD
+repo := justfile_directory()
+flake := repo
+host := `hostname -s`
 
-# show available commands
+export NIXCONFIG_REPO := repo
+export NIXCONFIG_FLAKE := flake
+export NIXCONFIG_HOST := host
+
+# Show available commands.
 default:
     @just --list --unsorted
 
-# generate config.toml
+# Display the host inventory without overwriting it.
 config:
-    @echo 'pwd = "{{PWD}}"' > config.toml
-    @echo 'username = "{{USER}}"' >> config.toml
-    @echo 'hostname = "{{HOSTNAME}}"' >> config.toml
-    @cat config.toml
+    @cat "$NIXCONFIG_REPO/config.toml"
 
-# home-manager switch commands, BACKUP=1 to enable backup
-home-switch *ARGS:
-    nh home switch {{ARGS}}
+# Format Nix files.
+fmt:
+    nix run --no-update-lock-file "$NIXCONFIG_FLAKE#formatter.$(nix eval --impure --raw --expr 'builtins.currentSystem')" -- "$NIXCONFIG_REPO"
 
-# nix-darwin switch commands, BACKUP=1 to enable backup
-darwin-switch *ARGS:
-    nh darwin switch {{ARGS}}
-    
-# read home-manager news
+# Check formatting without modifying files.
+fmt-check:
+    nix run --no-update-lock-file "$NIXCONFIG_FLAKE#formatter.$(nix eval --impure --raw --expr 'builtins.currentSystem')" -- --check "$NIXCONFIG_REPO"
+
+# Evaluate every declared host on every platform; do not build or activate.
+check: fmt-check
+    bash -n "$NIXCONFIG_REPO/scripts/manage.sh"
+    nix flake check --no-build --all-systems --no-update-lock-file "$NIXCONFIG_FLAKE"
+
+# Build the checks for the native platform; do not activate anything.
+check-build:
+    nix flake check --no-update-lock-file "$NIXCONFIG_FLAKE"
+
+# Update locked inputs explicitly. Optionally name the inputs to update.
+update *inputs:
+    nix flake update --flake "$NIXCONFIG_FLAKE" "$@"
+
+# Build the selected host's Home Manager and, if configured, Darwin system.
+build:
+    @bash "$NIXCONFIG_REPO/scripts/manage.sh" build
+
+# Build both configurations before applying either; keep HM independent.
+switch:
+    @bash "$NIXCONFIG_REPO/scripts/manage.sh" switch
+
+# Build only the user environment.
+home-build *args:
+    @bash "$NIXCONFIG_REPO/scripts/manage.sh" home-build "$@"
+
+# Apply only the user environment. Pass --backup-extension backup if needed.
+home-switch *args:
+    @bash "$NIXCONFIG_REPO/scripts/manage.sh" home-switch "$@"
+
+# Build only the Darwin system.
+darwin-build *args:
+    @bash "$NIXCONFIG_REPO/scripts/manage.sh" darwin-build "$@"
+
+# Apply only the Darwin system.
+darwin-switch *args:
+    @bash "$NIXCONFIG_REPO/scripts/manage.sh" darwin-switch "$@"
+
+# Read Home Manager news for the selected host.
 home-news:
-    home-manager news -f flake.nix --flake .#{{USER}}@{{HOSTNAME}}
+    @bash "$NIXCONFIG_REPO/scripts/manage.sh" home-news

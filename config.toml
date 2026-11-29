@@ -1,8 +1,12 @@
+username = "sorashu"
+
 [[hosts]]
 hostname = "minsk"
 system = "x86_64-linux"
+deployment = "home"
 is_server = true
 
 [[hosts]]
 hostname = "tashkent"
 system = "aarch64-darwin"
+deployment = "darwin"

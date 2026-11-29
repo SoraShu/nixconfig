@@ -1,8 +1,7 @@
-{pwd, ...}: let
-in {
+{...}: {
   programs.nh = {
     enable = true;
-    flake = pwd;
+    # Pass the checkout explicitly via just, or use `nh home switch .`.
     clean.enable = true;
   };
 }

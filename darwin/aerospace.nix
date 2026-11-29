@@ -137,7 +137,7 @@
         run = ["layout floating"];
         check-further-callbacks = false;
       }
-      
+
       {
         "if" = {
           app-id = "com.microsoft.VSCode";

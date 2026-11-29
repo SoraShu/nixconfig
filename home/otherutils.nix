@@ -67,7 +67,6 @@
     p7zip
     dos2unix
     onefetch
-    iproute2mac
 
     tinymist
     typst
