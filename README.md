@@ -74,8 +74,9 @@ Git flake 只包含 Git 已跟踪的文件。新增模块后，先将新文件�
 当前两台主机共享开发工具列表，`is_server` 不会自动删除开发环境。
 对版本敏感的项目依赖应放在项目自己的 devShell 中。
 
-用户层不重复定义 Nix 缓存。Darwin 的缓存及公钥由 `darwin/nix-core.nix` 管理，
-保留官方缓存；仅使用 HM 的机器沿用其 Nix 安装的缓存设置，需要额外缓存时由该机器的管理员配置。
+Darwin 在 `darwin/nix-core.nix` 中配置二进制缓存及公钥。优先级数值越小越优先，
+依次为 USTC 镜像（10）、nix-community（30）、Nix 官方缓存（40）。
+仅使用 Home Manager 的主机沿用该机器自身的 Nix 缓存设置。
 系统 GC 与用户 profile 清理保留原有设置，分别由 nix-darwin 和 Home Manager 中的 nh 管理。
 
 保留原有 `stateVersion` 和 Yazi 的 `yy` 命令；更新依赖时不自动修改它们。
