@@ -9,11 +9,6 @@
     git
     neovim
     openssh
-
-    ice-bar
-    iina
-    xbar
-    stats
   ];
 
   environment.variables.EDITOR = "nvim";
@@ -48,6 +43,8 @@
       "wezterm"
       "zed"
       "zoom"
+      "stats"
+      "thaw"
     ];
 
     masApps =
