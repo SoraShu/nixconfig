@@ -1,9 +1,19 @@
-{pkgs, ...}: {
+{
+  hostname,
+  lib,
+  pkgs,
+  ...
+}: {
   environment.systemPackages = with pkgs; [
     fish
     git
     neovim
     openssh
+
+    ice-bar
+    iina
+    xbar
+    stats
   ];
 
   environment.variables.EDITOR = "nvim";
@@ -23,35 +33,36 @@
   homebrew = {
     enable = true;
 
-    onActivation = {
-      autoUpdate = false;
-      cleanup = "zap";
-    };
+    onActivation.cleanup = "zap";
 
     taps = [];
 
     brews = ["mas"];
 
     casks = [
-      "iina"
-      "jordanbaird-ice"
+      "chatgpt"
       "orbstack"
+      "picgo"
       "raycast"
-      "stats"
       "tailscale-app"
       "wezterm"
-      "xbar"
+      "zed"
       "zoom"
     ];
 
-    masApps = {
-      "Bitwarden" = 1352778147;
-      "Lark" = 6449830127;
-      "LocalSend" = 1661733229;
-      "Microsoft Word" = 462054704;
-      "QQ" = 451108668;
-      "Telegram Lite" = 946399090;
-      "TestFlight" = 899247664;
-    };
+    masApps =
+      {
+        "Bitwarden" = 1352778147;
+        "Lark" = 6449830127;
+        "LocalSend" = 1661733229;
+        "Microsoft Word" = 462054704;
+        "QQ" = 451108668;
+        "Telegram Lite" = 946399090;
+        "TestFlight" = 899247664;
+      }
+      // lib.optionalAttrs (hostname == "tashkent") {
+        "WeChat" = 836500024;
+        "Windows App" = 1295203466;
+      };
   };
 }

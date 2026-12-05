@@ -26,6 +26,9 @@
 `nix shell nixpkgs#just nixpkgs#nh` 临时取得命令，再进入仓库操作。
 Mac 还需要手动安装 Homebrew；安装 MAS 应用前需登录 App Store。
 
+Mac 激活时会用 Homebrew Bundle 的 `zap` 清理清单外的 cask 及其关联文件。
+Bundle 也会核对 formula、tap 和 App Store 应用。手动安装后希望保留的软件，应先登记到 `darwin/apps.nix`。
+
 ```sh
 just                       # 查看入口
 just config                # 查看主机清单
