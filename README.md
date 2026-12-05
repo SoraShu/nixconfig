@@ -41,14 +41,14 @@ just home-switch --backup-extension backup
 just host=minsk home-build # 指定目标；构建需要匹配的平台或远程 builder
 just check-build           # 完整构建当前平台的 checks，不应用
 
-just update                # 更新全部 flake inputs
-just update nixpkgs        # 或只更新指定 input
-just check                 # 更新 lock 后重新检查
+just version-bump          # 更新全部 flake inputs，成功后检查所有主机
+just switch                # 将通过检查的配置构建并应用到当前主机
 ```
 
 默认使用 `hostname -s` 选择主机，使用 TOML 中的用户名选择 Home 配置。
 `home-build`、`home-switch`、`darwin-build`、`darwin-switch` 支持额外的 `nh` 参数，并保留参数中的空格。
-日常构建与切换使用已有 lock；依赖升级通过 `just update` 显式执行。
+日常构建与切换使用已有 lock。运行 `just version-bump` 会依次执行 `just update` 和 `just check`。
+若只升级某个输入，例如 nixpkgs，可运行 `just update nixpkgs`，再运行 `just check`。
 
 `just switch` 先构建 Home Manager 和该主机的 Darwin 配置；任何构建失败都会停止。
 全部构建成功后，先应用 Darwin，再应用 Home Manager。`home` 主机只处理 Home Manager。

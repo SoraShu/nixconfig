@@ -37,6 +37,9 @@ check-build:
 update *inputs:
     nix flake update --flake "$NIXCONFIG_FLAKE" "$@"
 
+# Update all locked inputs, then check the configuration for every host.
+version-bump: update && check
+
 # Build the selected host's Home Manager and, if configured, Darwin system.
 build:
     @bash "$NIXCONFIG_REPO/scripts/manage.sh" build
