@@ -44,6 +44,8 @@
     # '';
   };
 
+  programs.bun.enable = true;
+
   # pay-respects
   programs.pay-respects = {
     enable = true;
@@ -75,11 +77,11 @@
     age-plugin-yubikey
     yubikey-manager
 
-    beancount
-    beanquery
-    fava
-
     alejandra
     nixd
+
+    nodejs
+    pnpm
+    go
   ];
 }
