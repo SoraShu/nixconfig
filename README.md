@@ -70,7 +70,7 @@ Git flake 只包含 Git 已跟踪的文件。新增模块后，先将新文件�
 - `home/common.nix`：共享的个人环境和程序模块；Git、Neovim、SSH 客户端在仅使用 HM 的主机上也可用。
 - `home/darwin.nix`：Homebrew 路径、`iproute2mac`、存在 OrbStack 时启用的补全。
 - `home/linux.nix`：Linux 家目录和 `iproute2`。
-- `home/themes/`：Yazi 的 TOML 主题以及 Bat/Yazi 共用的固定版本语法主题。
+- `home/yazi.nix` 从固定版本的 Catppuccin/Yazi 获取 Macchiato Blue 界面主题。预览语法高亮与 Bat 共用 `home/themes/catppuccin-bat.nix`。
 - `darwin/`：系统账户、登录 shell、Nix daemon、系统设置和 macOS 应用。
 
 共享程序模块主要配置个人使用习惯；服务、登录环境和系统维护工具留在系统层。

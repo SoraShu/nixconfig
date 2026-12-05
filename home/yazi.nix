@@ -1,5 +1,11 @@
 {pkgs, ...}: let
-  theme = import ./themes/catppuccin-bat.nix {inherit pkgs;};
+  batTheme = import ./themes/catppuccin-bat.nix {inherit pkgs;};
+  yaziTheme = pkgs.fetchFromGitHub {
+    owner = "catppuccin";
+    repo = "yazi";
+    rev = "41f24ed142e34109a9a65a5dfe58c1b4eb6d2fd9";
+    hash = "sha256-Og33IGS9pTim6LEH33CO102wpGnPomiperFbqfgrJjw=";
+  };
 in {
   programs.yazi = {
     enable = true;
@@ -13,18 +19,19 @@ in {
     };
     settings = fromTOML ''
       [[plugin.prepend_fetchers]]
-      id  = "git"
       url = "*"
       run = "git"
+      group = "git"
 
       [[plugin.prepend_fetchers]]
-      id  = "git"
       url = "*/"
       run = "git"
+      group = "git"
     '';
-
-    theme = builtins.fromTOML (builtins.readFile ./themes/yazi-macchiato.toml);
   };
 
-  xdg.configFile."yazi/Catppuccin-macchiato.tmTheme".source = "${theme.src}/${theme.file}";
+  xdg.configFile = {
+    "yazi/theme.toml".source = "${yaziTheme}/themes/macchiato/catppuccin-macchiato-blue.toml";
+    "yazi/Catppuccin-macchiato.tmTheme".source = "${batTheme.src}/${batTheme.file}";
+  };
 }
