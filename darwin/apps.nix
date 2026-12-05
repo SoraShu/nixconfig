@@ -38,7 +38,7 @@
       "chatgpt"
       "orbstack"
       "picgo"
-      "raycast"
+      "tinycast"
       "tailscale-app"
       "wezterm"
       "zed"
