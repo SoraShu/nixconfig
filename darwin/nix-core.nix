@@ -17,6 +17,7 @@
       # Lower numbers are preferred. Replace nix-darwin's implicit official entry.
       substituters = lib.mkForce [
         "https://mirrors.ustc.edu.cn/nix-channels/store?priority=10"
+        "https://mirror.sjtu.edu.cn/nix-channels/store?priority=20"
         "https://nix-community.cachix.org?priority=30"
         "https://cache.nixos.org/?priority=40"
       ];
